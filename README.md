@@ -5,7 +5,6 @@ An interactive data visualization dashboard developed using Python, Pandas, NumP
 **Course:** Exploratory Data Analysis  
 **Instructor:** Ali Hassan Sherazi  
 **Student:** Faizan Khalid  
-**Roll Number:** 70180883  
 **Project Type:** Individual Project
 
 ---
@@ -39,9 +38,9 @@ Data cleaning and preprocessing were performed using Pandas.
 
 The following operations were completed:
 
-- Standardised column names.
+- Standardized column names.
 - Removed empty, unnecessary ID, and URL columns.
-- Removed 202 rows with missing IMDb details.
+- Removed rows with missing IMDb details.
 - Corrected HTML text encoding issues, such as `&amp;`.
 - Converted runtime values into numeric format.
 - Converted IMDb vote counts into numeric format.
@@ -56,9 +55,10 @@ The following operations were completed:
 - Filled remaining numeric missing values using median values.
 
 **Final cleaned dataset:**
-- Records: 1,591
-- Columns: 39
-- Missing values after cleaning: 0
+
+- **Records:** 1,591
+- **Columns:** 39
+- **Missing values after cleaning:** 0
 
 ---
 
@@ -78,7 +78,7 @@ The following operations were completed:
 
 ### Interactive Filters
 
-The dashboard includes six interactive filters:
+The dashboard includes six interactive controls:
 
 1. Date range filter.
 2. Genre/category dropdown.
@@ -152,11 +152,7 @@ dashboard_project/
 
 ### Step 1: Open the Project Folder
 
-Open Anaconda Prompt and navigate to the project directory.
-
-```bash
-cd "C:\Users\Mateen Khalid\Documents\dashboard_project"
-```
+Open Anaconda Prompt or a terminal in the project directory.
 
 ### Step 2: Install Required Libraries
 
@@ -203,6 +199,5 @@ The project demonstrates practical applications of Exploratory Data Analysis and
 ---
 
 **Developed by:** Faizan Khalid  
-**Roll Number:** 70180883  
 **Course:** Exploratory Data Analysis  
 **University:** The University of Lahore

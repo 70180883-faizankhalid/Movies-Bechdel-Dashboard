@@ -286,7 +286,7 @@ hcol = c1.selectbox(
     "Histogram column",
     NUM_SHOW,
     index=NUM_SHOW.index(RATING),
-    key="f_hist_col"
+    key=f"f_hist_col_{version}"
 )
 
 show(c1, C.histogram(data, hcol))
@@ -295,7 +295,7 @@ vcol = c2.selectbox(
     "Violin column",
     NUM_SHOW,
     index=NUM_SHOW.index(col_pick(["runtime_min"])),
-    key="f_violin_col"
+    key=f"f_violin_col_{version}"
 )
 
 violin_cat = pick(["bechdel_result", "rated"], CAT)
@@ -308,7 +308,7 @@ bcol = d1.selectbox(
     "Box plot column",
     NUM_SHOW,
     index=NUM_SHOW.index(col_pick(["budget_m"])),
-    key="f_box_col"
+    key=f"f_box_col_{version}"
 )
 
 show(d1, C.box_plot(data, cat_col, bcol))
@@ -329,7 +329,7 @@ tcol = e1.selectbox(
     "Line chart column",
     NUM_SHOW,
     index=NUM_SHOW.index(col_pick(["imdb_rating"])),
-    key="f_line_col"
+    key=f"f_line_col_{version}"
 )
 
 show(e1, C.line_chart(data, DATE, tcol))
@@ -345,14 +345,14 @@ sx = g1.selectbox(
     "Scatter X",
     NUM_SHOW,
     index=NUM_SHOW.index(col_pick(["budget_m"])),
-    key="f_sx"
+    key=f"f_sx_{version}"
 )
 
 sy = g1.selectbox(
     "Scatter Y",
     NUM_SHOW,
     index=NUM_SHOW.index(col_pick(["intgross_m"])),
-    key="f_sy"
+    key=f"f_sy_{version}"
 )
 
 hue = pick(["bechdel_result", cat_col], CAT)

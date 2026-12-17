@@ -1,108 +1,90 @@
 # Movies & the Bechdel Test Dashboard
 
-An interactive data visualization dashboard developed using Python, Pandas, NumPy, Matplotlib, Seaborn, and Streamlit for the Exploratory Data Analysis course.
+An interactive data visualization dashboard developed using **Python, Streamlit, Pandas, Matplotlib, and Seaborn** for the Exploratory Data Analysis course.
 
-**Course:** Exploratory Data Analysis  
-**Instructor:** Ali Hassan Sherazi  
 **Student:** Faizan Khalid  
-**Project Type:** Individual Project
+**Roll Number:** 70180883  
+**Program:** BS Robotics and Artificial Intelligence (BSRAI)  
+**University:** The University of Lahore  
+**Instructor:** Sir Ali Hassan Sherazi
 
----
+## Live Dashboard
 
-## 1. Dataset Information
+[Open Movies & Bechdel Test Dashboard](https://movies-bechdel-dashboard-jxbu46jiqyz6f7samkcudm.streamlit.app/)
 
-- **Dataset Name:** Movies & Bechdel Test
-- **Original File:** `movies.csv`
-- **File Location:** `data/movies.csv`
-- **Original Source:** FiveThirtyEight
-- **Dataset Collection:** TidyTuesday (March 9, 2021)
+## GitHub Repository
+
+[View Source Code on GitHub](https://github.com/70180883-faizankhalid/Movies-Bechdel-Dashboard)
+
+## 1. Project Overview
+
+The Movies & the Bechdel Test Dashboard is an interactive data analysis project that explores movie characteristics, financial performance, audience ratings, genres, and gender representation in films.
+
+The dashboard allows users to explore movie data through interactive charts, filters, key performance indicators (KPIs), and a downloadable filtered dataset.
+
+The main objective is to identify patterns and relationships in movie data and understand how films perform financially and in terms of the Bechdel Test.
+
+## 2. Dataset Information
+
+- **Dataset:** Movies & Bechdel Test
+- **Source:** TidyTuesday (March 9, 2021)
 - **Original Dataset:** 1,794 rows and 34 columns
+- **Cleaned Dataset:** 1,591 rows and 39 columns
 - **Time Period:** 1970–2013
 
-### Dataset Source Links
+**Dataset Source:**  
+https://github.com/rfordatascience/tidytuesday/tree/master/data/2021/2021-03-09
 
-- **FiveThirtyEight Repository:** https://github.com/fivethirtyeight/data
-- **TidyTuesday Dataset:** https://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-03-09
+**Original Research:**  
+FiveThirtyEight – The Dollars and Cents of the Bechdel Test.
 
-### License and Attribution
+## 3. Data Cleaning and Preparation
 
-The dataset originates from FiveThirtyEight and was shared through TidyTuesday. FiveThirtyEight states that its datasets are available under the Creative Commons Attribution 4.0 International License (CC BY 4.0), unless otherwise noted.
+The dataset was cleaned and prepared using Pandas.
 
-The dataset is used for educational and exploratory data analysis purposes with attribution to its original source.
-
----
-
-## 2. Data Cleaning and Preprocessing
-
-Data cleaning and preprocessing were performed using Pandas.
-
-The following operations were completed:
+The following operations were performed:
 
 - Standardized column names.
-- Removed empty, unnecessary ID, and URL columns.
-- Removed rows with missing IMDb details.
-- Corrected HTML text encoding issues, such as `&amp;`.
+- Removed unnecessary ID, URL, and empty columns.
+- Removed 202 records without IMDb details.
 - Converted runtime values into numeric format.
-- Converted IMDb vote counts into numeric format.
-- Converted the release date column into datetime format.
-- Created additional columns:
-  - `primary_genre`
-  - `primary_country`
-  - `bechdel_result`
-  - `decade`
-  - Budget and gross revenue in millions.
-  - `profit_m`
+- Converted IMDb vote counts into numeric values.
+- Converted release dates into datetime format.
+- Fixed HTML-encoded text.
+- Created additional columns, including primary genre, primary country, Bechdel result, decade, budget in millions, gross in millions, and profit.
 - Filled remaining numeric missing values using median values.
 
-**Final cleaned dataset:**
-
-- **Records:** 1,591
-- **Columns:** 39
-- **Missing values after cleaning:** 0
-
----
-
-## 3. Technologies Used
-
-- Python 3.13.9
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Streamlit
-- Jupyter Notebook
-
----
+After cleaning, the dataset contained **1,591 rows and 39 columns**.
 
 ## 4. Dashboard Features
 
 ### Interactive Filters
 
-The dashboard includes six interactive controls:
+The dashboard includes six interactive filtering controls:
 
-1. Date range filter.
-2. Genre/category dropdown.
-3. Numeric range slider.
-4. Rating multi-select filter.
-5. Text search for movie titles, directors, and actors.
-6. Reset button to restore the default dashboard view.
+1. Release date range.
+2. Category selection.
+3. Multi-select filtering.
+4. Numeric column selection and range slider.
+5. Text-based movie search.
+6. Reset All Filters functionality.
 
-All filters are connected to the dashboard visualizations.
+The reset functionality restores filters and chart selections to their default settings.
 
 ### Key Performance Indicators (KPIs)
 
-The dashboard displays six KPI cards:
+The dashboard displays:
 
 - Total number of movies.
 - Average IMDb rating.
 - Average movie budget.
-- Bechdel Test pass rate.
+- Bechdel Test pass percentage.
 - Highest-grossing movie.
 - Lowest-rated movie.
 
 ### Data Visualizations
 
-The dashboard contains all ten required visualizations:
+The dashboard contains 10 required visualizations and one additional bonus visualization.
 
 1. Pie Chart
 2. Histogram
@@ -114,24 +96,45 @@ The dashboard contains all ten required visualizations:
 8. Area Chart
 9. Count Plot
 10. Violin Plot
+11. Bonus Bubble Chart
 
-**Bonus Visualization:** Bubble Chart.
+All visualizations update according to the selected filters.
 
 ### Additional Features
 
-- Consistent purple/mako color theme.
-- Organized visualization sections.
-- Cleaning report.
+- Data cleaning report.
 - Interactive filtered data table.
 - CSV download functionality.
-- Responsive Streamlit layout.
+- Responsive Streamlit dashboard layout.
 
----
+## 5. Key Insights
 
-## 5. Project Folder Structure
+The analysis revealed several interesting findings:
+
+- Approximately 44% of the movies pass the Bechdel Test, while around 56% fail.
+- The Bechdel Test pass rate increased from approximately 28% in the 1970s–1980s to around 48% in the 2000s.
+- Horror movies have a relatively high Bechdel Test pass rate of approximately 63%, while Action movies have a lower pass rate of approximately 29%.
+- Movie budgets and worldwide gross earnings show a positive correlation of approximately 0.61.
+- Movie budgets have very little relationship with IMDb ratings.
+- Movies that pass the Bechdel Test have a lower median budget compared with movies that fail.
+
+These findings provide an overview of financial performance and gender representation patterns in the selected movie dataset.
+
+## 6. Technologies Used
+
+- **Python:** Main programming language.
+- **Streamlit:** Interactive dashboard development.
+- **Pandas:** Data cleaning and manipulation.
+- **Matplotlib:** Data visualization.
+- **Seaborn:** Statistical visualization.
+- **Jupyter Notebook:** Exploratory data analysis.
+- **Git and GitHub:** Version control and source code hosting.
+- **Streamlit Community Cloud:** Public dashboard deployment.
+
+## 7. Project Structure
 
 ```text
-dashboard_project/
+Movies-Bechdel-Dashboard/
 │
 ├── data/
 │   └── movies.csv
@@ -146,55 +149,52 @@ dashboard_project/
 └── README.md
 ```
 
----
+## 8. Installation and Setup
 
-## 6. Installation and Execution
+Follow these steps to run the project locally.
 
-### Step 1: Open the Project Folder
+### Step 1: Clone the Repository
 
-Open Anaconda Prompt or a terminal in the project directory.
+```bash
+git clone https://github.com/70180883-faizankhalid/Movies-Bechdel-Dashboard.git
+```
 
-### Step 2: Install Required Libraries
+### Step 2: Open the Project Folder
+
+```bash
+cd Movies-Bechdel-Dashboard
+```
+
+### Step 3: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 3: Run the Streamlit Dashboard
+### Step 4: Run the Dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-The dashboard will open in the default web browser.
+The dashboard will open in your default browser.
 
-**Note:** The project was developed and tested using Anaconda on Windows.
+## 9. License and Data Attribution
 
----
+The dataset is sourced from FiveThirtyEight through the TidyTuesday project.
 
-## 7. Main Exploratory Data Analysis Findings
+FiveThirtyEight datasets are generally published under the Creative Commons Attribution 4.0 International (CC BY 4.0) license unless otherwise specified. Users should consult the original dataset source for applicable licensing and attribution details.
 
-The following findings were identified through the exploratory data analysis:
+Dataset source:  
+https://github.com/rfordatascience/tidytuesday/tree/master/data/2021/2021-03-09
 
-1. Approximately 44% of the movies in the cleaned dataset pass the Bechdel Test, while around 56% fail.
+## 10. Conclusion
 
-2. The Bechdel Test pass rate increased over the decades, from approximately 28% during the 1970s–1980s to around 48% in the 2000s.
+This project demonstrates how exploratory data analysis and interactive visualization can be used to understand movie industry data.
 
-3. Horror movies show the highest Bechdel Test pass rate at approximately 63%, while Action movies have the lowest rate at approximately 29%.
+By combining data cleaning, statistical analysis, interactive filters, and multiple visualization techniques, the dashboard provides an accessible way to explore movie performance and gender representation.
 
-4. Movie budgets and worldwide gross revenue show a positive correlation of approximately 0.61. However, movie budgets have very little relationship with IMDb ratings.
-
-5. Movies passing the Bechdel Test have a lower median budget (approximately $32 million) compared with movies that fail (approximately $46 million).
-
-These findings are based on the cleaned dataset and the visualizations developed in the project.
-
----
-
-## 8. Project Objective
-
-The main objective of this project is to explore movie industry data, identify patterns and relationships, perform data cleaning, and communicate meaningful findings through an interactive dashboard.
-
-The project demonstrates practical applications of Exploratory Data Analysis and interactive data visualization using Python.
+The project also demonstrates practical applications of Python-based data analysis and dashboard development.
 
 ---
 

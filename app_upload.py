@@ -466,14 +466,34 @@ st.markdown(
 )
 
 # ---------- KPI cards ----------
-st.markdown("### Dataset at a Glance")
-k = st.columns(6)
-k[0].metric("Rows Matched", f"{len(filtered):,}")
-k[1].metric("Total Rows", f"{len(df):,}")
-k[2].metric("Total Columns", f"{len(df.columns):,}")
-k[3].metric("Numeric Fields", f"{len(NUM_COLS):,}")
-k[4].metric("Category Fields", f"{len(CAT_COLS):,}")
-k[5].metric("Missing Values", f"{int(df.isna().sum().sum()):,}")
+if mode == "Original Movies Dataset" and all(c in filtered.columns for c in ["imdb_rating", "budget_m", "intgross_m", "runtime_min", "bechdel_result"]):
+    st.markdown("### Movie Insights")
+    row1 = st.columns(2)
+    row1[0].metric("Total Movies", f"{len(filtered):,}")
+    row1[1].metric("Average IMDb Rating", f"{filtered['imdb_rating'].mean():.2f}" if filtered["imdb_rating"].notna().any() else "N/A")
+
+    row2 = st.columns(2)
+    row2[0].metric("Average Budget", f"${filtered['budget_m'].mean():,.1f}M" if filtered["budget_m"].notna().any() else "N/A")
+    row2[1].metric("Average Worldwide Gross", f"${filtered['intgross_m'].mean():,.1f}M" if filtered["intgross_m"].notna().any() else "N/A")
+
+    bechdel = filtered["bechdel_result"].dropna()
+    pass_rate = bechdel.eq("Pass").mean() * 100 if not bechdel.empty else None
+    row3 = st.columns(2)
+    row3[0].metric("Bechdel Pass Rate", f"{pass_rate:.1f}%" if pass_rate is not None else "N/A")
+    row3[1].metric("Average Runtime", f"{filtered['runtime_min'].mean():.1f} min" if filtered["runtime_min"].notna().any() else "N/A")
+else:
+    st.markdown("### Dataset at a Glance")
+    row1 = st.columns(2)
+    row1[0].metric("Rows Matched", f"{len(filtered):,}")
+    row1[1].metric("Total Rows", f"{len(df):,}")
+
+    row2 = st.columns(2)
+    row2[0].metric("Total Columns", f"{len(df.columns):,}")
+    row2[1].metric("Numeric Fields", f"{len(NUM_COLS):,}")
+
+    row3 = st.columns(2)
+    row3[0].metric("Category Fields", f"{len(CAT_COLS):,}")
+    row3[1].metric("Missing Values", f"{int(df.isna().sum().sum()):,}")
 
 if filtered.empty:
     st.warning("No records match the selected filters. Use Reset All Filters to restore the data.")

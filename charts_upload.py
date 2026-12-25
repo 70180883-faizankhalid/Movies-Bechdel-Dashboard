@@ -145,7 +145,8 @@ def box_plot(df, cat, num):
     sns.boxplot(data=work, x=cat, y=num, hue=cat, palette=PALETTE, legend=False, ax=ax)
     ax.set(title=title, xlabel=cat, ylabel=num)
     ax.title.set_fontweight("bold")
-    plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
+    plt.setp(ax.get_xticklabels(), rotation=25, ha="right", fontsize=9)
+    fig.subplots_adjust(bottom=0.24)
     return fig
 
 
@@ -206,7 +207,8 @@ def count_plot(df, cat):
     sns.countplot(x=work, order=order, hue=work, palette=PALETTE, legend=False, ax=ax)
     ax.set(title=title, xlabel=cat, ylabel="Count")
     ax.title.set_fontweight("bold")
-    plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
+    plt.setp(ax.get_xticklabels(), rotation=25, ha="right", fontsize=9)
+    fig.subplots_adjust(bottom=0.24)
     return fig
 
 
@@ -227,7 +229,8 @@ def violin_plot(df, cat, num):
     sns.violinplot(data=work, x=cat, y=num, hue=cat, palette=PALETTE, legend=False, inner="quartile", ax=ax)
     ax.set(title=title, xlabel=cat, ylabel=num)
     ax.title.set_fontweight("bold")
-    plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
+    plt.setp(ax.get_xticklabels(), rotation=25, ha="right", fontsize=9)
+    fig.subplots_adjust(bottom=0.24)
     return fig
 
 

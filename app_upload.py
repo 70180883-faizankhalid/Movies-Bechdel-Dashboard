@@ -229,6 +229,50 @@ st.markdown(
     [data-testid="stDateInput"] button {
         color: #171522 !important;
     }
+    /* Responsive layout for laptops and smaller screens */
+    @media (max-width: 900px) {
+        .main .block-container {
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+        }
+        .hero {
+            padding: 22px 20px;
+        }
+        .hero h1 {
+            font-size: 1.8rem;
+            overflow-wrap: anywhere;
+        }
+        [data-testid="stMetric"] {
+            padding: 14px;
+            min-height: 100px;
+        }
+    }
+    @media (max-width: 600px) {
+        .main .block-container {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+        .hero {
+            padding: 18px 14px;
+            border-radius: 14px;
+        }
+        .hero h1 {
+            font-size: 1.45rem;
+            line-height: 1.3;
+        }
+        .hero p {
+            font-size: 0.9rem;
+            overflow-wrap: anywhere;
+        }
+        [data-testid="stMetric"] {
+            padding: 12px;
+            min-height: 90px;
+        }
+        [data-testid="stMetricValue"] {
+            font-size: 1.35rem;
+            overflow-wrap: anywhere;
+        }
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -464,7 +508,7 @@ st.markdown(
     <div class="hero">
       <div class="hero-kicker">Interactive data exploration</div>
       <h1>🎬 Cinema Analytics & Universal Data Dashboard</h1>
-      <p>{dataset_name} · Explore patterns, distributions, trends and relationships in your data.</p>
+      <p><span style="color:#c4b5fd; font-weight:600;">{dataset_name}</span> <span style="color:#ddd8eb;">· Explore patterns, distributions, trends and relationships in your data.</span></p>
     </div>
     """,
     unsafe_allow_html=True,

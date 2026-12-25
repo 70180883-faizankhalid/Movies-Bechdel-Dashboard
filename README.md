@@ -46,7 +46,8 @@ The following operations were performed:
 
 - Standardized column names.
 - Removed unnecessary ID, URL, and empty columns.
-- Removed 202 records without IMDb details.
+- Removed 202 records with missing IMDb rating or genre information.
+- Removed 1 additional record with an invalid or missing release date.
 - Converted runtime values into numeric format.
 - Converted IMDb vote counts into numeric values.
 - Converted release dates into datetime format.
@@ -79,8 +80,8 @@ The dashboard displays:
 - Average IMDb rating.
 - Average movie budget.
 - Bechdel Test pass percentage.
-- Highest-grossing movie.
-- Lowest-rated movie.
+- Average worldwide gross earnings.
+- Average movie runtime.
 
 ### Data Visualizations
 

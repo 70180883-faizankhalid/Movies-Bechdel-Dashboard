@@ -28,26 +28,59 @@ def _top(df, col, n):
     return df[col].value_counts().nlargest(n).index
 
 
-def pie_chart(df, cat, n=6):
-    title = f"Share of Movies by {cat}"
+def pie_chart(df, cat, n=8):
+    title = f"Share of Records by {cat}"
+
     if df.empty or cat not in df:
         return _empty(title)
-    counts = df[cat].dropna().value_counts()
+
+    counts = df[cat].dropna().astype(str).value_counts()
+
     if counts.empty:
         return _empty(title)
+
     if len(counts) > n:
         top = counts.nlargest(n)
-        counts = pd.concat([top, pd.Series({"Other": counts.iloc[n:].sum()})])
-    fig, ax = _fig()
-    _, _, autotexts = ax.pie(
-        counts, labels=counts.index, autopct="%1.1f%%", startangle=90,
+        others = counts.iloc[n:].sum()
+        counts = pd.concat([top, pd.Series({"Others": others})])
+
+    fig, ax = _fig(8, 6)
+
+    wedges, texts, autotexts = ax.pie(
+        counts.values,
+        labels=None,
+        autopct=lambda p: f"{p:.1f}%" if p >= 3 else "",
+        startangle=90,
+        counterclock=False,
+        pctdistance=0.72,
         colors=sns.color_palette(PALETTE, len(counts)),
-        wedgeprops={"edgecolor": "white"}, pctdistance=0.78
+        wedgeprops={
+            "edgecolor": "white",
+            "linewidth": 1.8
+        },
+        textprops={"fontsize": 9}
     )
-    for label in autotexts:
-        label.set_fontsize(8)
-        label.set_bbox(dict(facecolor="white", alpha=0.8, edgecolor="none", pad=1.5))
-    ax.set_title(title, fontweight="bold")
+
+    ax.legend(
+        wedges,
+        [f"{name} ({value})" for name, value in counts.items()],
+        title=cat.replace("_", " ").title(),
+        loc="center left",
+        bbox_to_anchor=(1.0, 0.5),
+        fontsize=8,
+        title_fontsize=9,
+        frameon=False
+    )
+
+    for text in autotexts:
+        text.set_fontsize(8)
+        text.set_fontweight("bold")
+        text.set_color("white")
+
+    ax.set_title(title, fontweight="bold", pad=15)
+    ax.axis("equal")
+    fig.tight_layout()
+
     return fig
 
 
@@ -67,43 +100,52 @@ def histogram(df, num):
     return fig
 
 
+
 def line_chart(df, date_col, num):
     title = f"Average {num} per Year"
     if df.empty or date_col not in df or num not in df:
         return _empty(title)
-    dates = pd.to_datetime(df[date_col], errors="coerce")
+
+    source = df[date_col]
+    if pd.api.types.is_numeric_dtype(source):
+        years = pd.to_numeric(source, errors="coerce")
+        years = years.where(years.between(1000, 2200))
+    else:
+        years = pd.to_datetime(source, errors="coerce").dt.year
+
     values = pd.to_numeric(df[num], errors="coerce")
-    work = pd.DataFrame({"year": dates.dt.year, "value": values}).dropna()
+    work = pd.DataFrame({"year": years, "value": values}).dropna()
     if work.empty:
         return _empty(title)
-    grp = work.groupby("year")["value"].agg(["mean", "count"])
-    grp = grp[grp["count"] >= 5] if (grp["count"] >= 5).any() else grp
+
+    group = work.groupby("year")["value"].mean()
     fig, ax = _fig()
-    ax.plot(grp.index, grp["mean"], marker="o", color=ACCENT, lw=2)
+    ax.plot(group.index, group.values, marker="o", color=ACCENT, lw=2)
     ax.set(title=title, xlabel="Year", ylabel=f"Mean {num}")
     ax.title.set_fontweight("bold")
     return fig
 
 
+
+
 def bar_chart(df, cat, num):
     title = f"Average {num} by {cat}"
-    if df.empty or cat not in df or num not in df:
+    if df.empty or cat not in df or num not in df or cat == num:
         return _empty(title)
-    if cat == num:
-        return _empty(title, "Choose different category and numeric columns")
+
     work = df[[cat, num]].copy()
     work[num] = pd.to_numeric(work[num], errors="coerce")
     work = work.dropna()
     if work.empty:
         return _empty(title)
-    agg = work.groupby(cat)[num].agg(["mean", "count"])
-    big = agg[agg["count"] >= 5]
-    group = (big if not big.empty else agg)["mean"].sort_values(ascending=False).head(12)
+
+    agg = work.groupby(cat)[num].mean().sort_values(ascending=False).head(12)
     fig, ax = _fig()
-    sns.barplot(x=group.values, y=group.index, hue=group.index, palette=PALETTE, legend=False, ax=ax)
+    sns.barplot(x=agg.values, y=agg.index, color=ACCENT, ax=ax)
     ax.set(title=title, xlabel=f"Mean {num}", ylabel=cat)
     ax.title.set_fontweight("bold")
     return fig
+
 
 
 def scatter_plot(df, x, y, hue):
@@ -177,39 +219,52 @@ def heatmap(df, cols):
     return fig
 
 
+
 def area_chart(df, date_col, num_cat=None):
     title = "Cumulative Records Over Time"
     if df.empty or date_col not in df:
         return _empty(title)
-    dates = pd.to_datetime(df[date_col], errors="coerce")
-    years = dates.dt.year.dropna()
+
+    source = df[date_col]
+    if pd.api.types.is_numeric_dtype(source):
+        years = pd.to_numeric(source, errors="coerce")
+        years = years.where(years.between(1000, 2200))
+    else:
+        years = pd.to_datetime(source, errors="coerce").dt.year
+
+    years = years.dropna()
     if years.empty:
         return _empty(title)
+
     group = years.value_counts().sort_index().cumsum()
     fig, ax = _fig()
     ax.fill_between(group.index, group.values, color=ACCENT, alpha=0.35)
-    ax.plot(group.index, group.values, color=ACCENT, lw=2, label="Cumulative records")
+    ax.plot(group.index, group.values, color=ACCENT, lw=2)
     ax.set(title=title, xlabel="Year", ylabel="Cumulative records")
     ax.title.set_fontweight("bold")
-    ax.legend()
     return fig
+
+
 
 
 def count_plot(df, cat):
     title = f"Number of Records per {cat}"
     if df.empty or cat not in df:
         return _empty(title)
+
     work = df[cat].dropna()
     if work.empty:
         return _empty(title)
+
     order = work.value_counts().index[:12]
     fig, ax = _fig()
-    sns.countplot(x=work, order=order, hue=work, palette=PALETTE, legend=False, ax=ax)
+    sns.countplot(x=work, order=order, color=ACCENT, ax=ax)
     ax.set(title=title, xlabel=cat, ylabel="Count")
     ax.title.set_fontweight("bold")
     plt.setp(ax.get_xticklabels(), rotation=25, ha="right", fontsize=9)
     fig.subplots_adjust(bottom=0.24)
     return fig
+
 
 
 def violin_plot(df, cat, num):

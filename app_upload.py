@@ -285,16 +285,17 @@ def load_original():
     return F.clean_data(F.load_raw("data/movies.csv"))
 
 
+
 def prepare_upload(raw):
     df = raw.copy()
     report = {"rows_raw": len(df), "cols_raw": len(df.columns)}
+
     df.columns = [
         re.sub(r"_+", "_", re.sub(r"[^a-zA-Z0-9]+", "_", str(c).strip().lower())).strip("_")
         or f"column_{i+1}"
         for i, c in enumerate(df.columns)
     ]
 
-    # Ensure duplicate column names are unique.
     seen = {}
     names = []
     for col in df.columns:
@@ -305,22 +306,32 @@ def prepare_upload(raw):
     df = df.dropna(how="all").dropna(axis=1, how="all")
     report["missing_before"] = int(df.isna().sum().sum())
 
-    # Convert likely date columns only when most values parse successfully.
-    for col in list(df.select_dtypes(include=["object", "string"]).columns):
-        if any(hint in col for hint in ("date", "time", "year", "released", "created")):
-            parsed = pd.to_datetime(df[col], errors="coerce")
-            if len(df) and parsed.notna().mean() >= 0.70:
-                df[col] = parsed
+    for col in df.select_dtypes(include=["object", "string"]).columns:
+        df[col] = df[col].astype("string").str.strip()
+        df[col] = df[col].replace("", pd.NA)
 
-    # Convert numeric-looking text (e.g. "1,250") without changing ordinary labels.
+    for col in list(df.select_dtypes(include=["object", "string"]).columns):
+        name = col.lower()
+        values = df[col].dropna()
+        if values.empty:
+            continue
+
+        if "year" in name:
+            converted = pd.to_numeric(values, errors="coerce")
+            if converted.notna().mean() >= 0.70:
+                df[col] = pd.to_numeric(df[col], errors="coerce")
+            continue
+
+        if any(hint in name for hint in ("date", "time", "released", "created")):
+            converted = pd.to_datetime(values, errors="coerce")
+            if converted.notna().mean() >= 0.70:
+                df[col] = pd.to_datetime(df[col], errors="coerce")
+
     for col in list(df.select_dtypes(include=["object", "string"]).columns):
         cleaned = df[col].astype("string").str.replace(",", "", regex=False)
         converted = pd.to_numeric(cleaned, errors="coerce")
         if len(df) and converted.notna().mean() >= 0.85:
             df[col] = converted
-
-    for col in df.select_dtypes(include=["object", "string"]).columns:
-        df[col] = df[col].astype("string").str.strip()
 
     report["missing_after"] = int(df.isna().sum().sum())
     report["rows_clean"] = len(df)
@@ -328,26 +339,59 @@ def prepare_upload(raw):
     return df.reset_index(drop=True), report
 
 
+
+
 def detect_types(df):
-    dates = [c for c in df.columns if pd.api.types.is_datetime64_any_dtype(df[c])]
+    dates = [
+        c for c in df.columns
+        if pd.api.types.is_datetime64_any_dtype(df[c])
+    ]
+
     numeric = [
         c for c in df.select_dtypes(include="number").columns
         if df[c].nunique(dropna=True) > 1
     ]
-    categorical = [
-        c for c in df.columns
-        if c not in dates
-        and (pd.api.types.is_object_dtype(df[c])
-             or pd.api.types.is_string_dtype(df[c])
-             or pd.api.types.is_categorical_dtype(df[c])
-             or (df[c].nunique(dropna=True) <= 30 and c not in numeric))
-        and 1 < df[c].nunique(dropna=True) <= 100
-    ]
+
+    priority = ("genre", "category", "type", "status", "country", "region")
+    categorical = []
+
+    for c in df.columns:
+        name = c.lower()
+        excluded = any(x in name for x in ("url", "email", "uuid", "link", "address"))
+        if excluded or c in dates or c in numeric:
+            continue
+
+        if (pd.api.types.is_object_dtype(df[c])
+                or pd.api.types.is_string_dtype(df[c])
+                or isinstance(df[c].dtype, pd.CategoricalDtype)):
+            count = df[c].nunique(dropna=True)
+            if 1 < count <= min(100, max(30, len(df) // 2)):
+                categorical.append(c)
+
+    categorical.sort(
+        key=lambda c: (
+            not any(word in c.lower() for word in priority),
+            any(word in c.lower() for word in ("title", "name", "description")),
+            c.lower()
+        )
+    )
+
+    numeric.sort(
+        key=lambda c: (
+            not any(word in c.lower() for word in
+                    ("rating", "score", "budget", "revenue", "gross", "votes", "runtime")),
+            "year" in c.lower(),
+            c.lower()
+        )
+    )
+
     text = [
         c for c in df.select_dtypes(include=["object", "string"]).columns
         if c not in categorical
     ]
+
     return dates, numeric, categorical, text
+
 
 
 def reset_dashboard_filters():
@@ -508,7 +552,7 @@ st.markdown(
     <div class="hero">
       <div class="hero-kicker">Interactive data exploration</div>
       <h1>🎬 Cinema Analytics & Universal Data Dashboard</h1>
-      <p><span style="color:#c4b5fd; font-weight:600;">{dataset_name}</span> <span style="color:#ddd8eb;">· Explore patterns, distributions, trends and relationships in your data.</span></p>
+      <p><span style="color:#ffffff; font-weight:700; background:rgba(124,58,237,0.28); padding:5px 10px; border:1px solid rgba(196,181,253,0.35); border-radius:6px;">{dataset_name}</span> <span style="color:#ddd8eb;">· Explore patterns, distributions, trends and relationships in your data.</span></p>
     </div>
     """,
     unsafe_allow_html=True,

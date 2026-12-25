@@ -20,7 +20,7 @@ An interactive data visualization dashboard developed using **Python, Streamlit,
 
 The Movies & the Bechdel Test Dashboard is an interactive data analysis project that explores movie characteristics, financial performance, audience ratings, genres, and gender representation in films.
 
-The dashboard allows users to explore movie data through interactive charts, filters, key performance indicators (KPIs), and a downloadable filtered dataset.
+The dashboard provides two data modes: the original Movies & Bechdel Test dataset and an option to upload a custom CSV dataset. Users can explore data through interactive charts, filters, key performance indicators (KPIs), and downloadable filtered datasets.
 
 The main objective is to identify patterns and relationships in movie data and understand how films perform financially and in terms of the Bechdel Test.
 
@@ -106,6 +106,9 @@ All visualizations update according to the selected filters.
 - Interactive filtered data table.
 - CSV download functionality.
 - Responsive Streamlit dashboard layout.
+- Custom CSV dataset upload and automatic data cleaning.
+- Automatic detection of date, categorical, and numeric columns.
+- Reusable visualizations for uploaded datasets.
 
 ## 5. Key Insights
 
@@ -142,9 +145,11 @@ Movies-Bechdel-Dashboard/
 ├── notebooks/
 │   └── analysis.ipynb
 │
-├── app.py
-├── charts.py
-├── filters.py
+├── app.py                 # Original Movies dashboard
+├── charts.py              # Original chart functions
+├── app_upload.py          # Universal dashboard with CSV upload
+├── charts_upload.py      # Reusable charts for uploaded datasets
+├── filters.py             # Data loading, cleaning, and filtering
 ├── requirements.txt
 └── README.md
 ```
@@ -174,7 +179,7 @@ pip install -r requirements.txt
 ### Step 4: Run the Dashboard
 
 ```bash
-streamlit run app.py
+streamlit run app_upload.py
 ```
 
 The dashboard will open in your default browser.

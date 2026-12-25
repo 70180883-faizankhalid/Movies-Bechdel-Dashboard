@@ -41,15 +41,20 @@ st.markdown(
         border-right: 1px solid rgba(167,139,250,.20);
     }
     [data-testid="stSidebar"] * { color: #f1effa; }
-    [data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"],
-    [data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"] * {
-        color: #24212b !important;
+    [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+        background: #f4f1fa !important;
+        border: 1px dashed #a78bfa !important;
     }
-    [data-testid="stSidebar"] [data-testid="stFileUploader"] section,
-    [data-testid="stSidebar"] [data-testid="stFileUploader"] section *,
+    [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] *,
+    [data-testid="stSidebar"] [data-testid="stFileUploaderDropzoneInstructions"],
     [data-testid="stSidebar"] [data-testid="stFileUploaderFileName"],
     [data-testid="stSidebar"] [data-testid="stFileUploaderFileName"] * {
         color: #24212b !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
+        background: #f4f1fa !important;
+        border: 1px solid #d8cafa !important;
+        border-radius: 8px !important;
     }
     .main .block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1500px; }
     h1, h2, h3 { color: #f7f4ff !important; letter-spacing: -.4px; }

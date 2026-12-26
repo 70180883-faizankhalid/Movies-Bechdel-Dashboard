@@ -146,7 +146,7 @@ Movies-Bechdel-Dashboard/
 ├── notebooks/
 │   └── analysis.ipynb
 │
-├── app.py                 # Original Movies dashboard
+├── app.py                 # Universal dashboard entry point
 ├── charts.py              # Original chart functions
 ├── app_upload.py          # Universal dashboard with CSV upload
 ├── charts_upload.py      # Reusable charts for uploaded datasets

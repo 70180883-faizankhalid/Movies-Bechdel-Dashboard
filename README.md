@@ -76,12 +76,12 @@ The reset functionality restores filters and chart selections to their default s
 
 The dashboard displays:
 
-- Total number of movies.
-- Average IMDb rating.
-- Average movie budget.
-- Bechdel Test pass percentage.
-- Average worldwide gross earnings.
-- Average movie runtime.
+- Total Movies.
+- Average IMDb Rating.
+- Average Budget.
+- Average Worldwide Gross.
+- Bechdel Pass Rate.
+- Average Runtime.
 
 ### Data Visualizations
 
